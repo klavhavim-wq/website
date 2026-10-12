@@ -1,22 +1,162 @@
 @import "tailwindcss";
 
+/* טוקנים מערכת המיתוג: cloud assistent\02_פרויקטים\עסק-כלבנות\ערכת-מיתוג\brand.css, גרסה 1, 12.10.2026 */
 :root {
-  --background: #fdfaf6;
-  --foreground: #2b2118;
-  --accent: #b5651d;
-  --muted: #7a6a5a;
+  --color-primary: #0e5e66;
+  --color-primary-press: #0a4a51;
+  --color-heading: #0e3b43;
+  --color-action: #b8156e;
+  --color-action-hover: #d01a7d;
+  --color-mark: #e91e8c;
+  --color-canvas: #e3f2ef;
+  --color-surface: #fff;
+  --color-primary-pale: #b5ecdb;
+  --color-pink-pale: #fbe3ef;
+  --color-sand-pale: #fff2c4;
+  --color-line-soft: #c4ddd8;
+  --color-line: #6f8288;
+  --color-ink: #14232a;
+  --color-ink-soft: #2a6a72;
+  --color-ok: #1d6b3f;
+  --color-ok-pale: #dcf5c8;
+  --color-warn: #7a5200;
+  --color-warn-pale: #fff2c4;
+  --color-sand: #f6c343;
+  --color-coat: #b5462a;
+  --color-mint: #9fe3cf;
+  --radius-card: 16px;
+  --rule-ink: 2px;
+  --ink-shift: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-canvas: #0b1d21;
+    --color-surface: #12292e;
+    --color-ink: #e6f1ef;
+    --color-ink-soft: #9fd3d0;
+    --color-heading: #b5ecdb;
+    --color-primary: #1f7f89;
+    --color-primary-press: #2a98a3;
+    --color-pink-pale: #3a1630;
+    --color-primary-pale: #17464d;
+    --color-sand-pale: #3d3000;
+    --color-line-soft: #284a50;
+    --color-line: #6f9aa0;
+    --color-ok: #a8e6bf;
+    --color-ok-pale: #173a2a;
+    --color-warn: #ffe08a;
+    --color-warn-pale: #3d3000;
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-muted: var(--muted);
-  --font-sans: var(--font-rubik);
+  --color-primary: var(--color-primary);
+  --color-primary-press: var(--color-primary-press);
+  --color-heading: var(--color-heading);
+  --color-action: var(--color-action);
+  --color-action-hover: var(--color-action-hover);
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-primary-pale: var(--color-primary-pale);
+  --color-pink-pale: var(--color-pink-pale);
+  --color-sand-pale: var(--color-sand-pale);
+  --color-line-soft: var(--color-line-soft);
+  --color-line: var(--color-line);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ok: var(--color-ok);
+  --color-ok-pale: var(--color-ok-pale);
+  --color-warn: var(--color-warn);
+  --color-warn-pale: var(--color-warn-pale);
+  --color-sand: var(--color-sand);
+  --color-mint: var(--color-mint);
+  --font-sans: var(--font-plex);
+  --font-wordmark: var(--font-frank);
+  --radius-card: var(--radius-card);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-rubik), system-ui, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-plex), "Segoe UI", Arial, sans-serif;
+  line-height: 1.625;
+}
+
+h1, h2, h3 {
+  color: var(--color-heading);
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* כפתור: פיל, מסגרת, צל קשיח. מינימום 44px */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  background: var(--color-action);
+  color: #fff;
+  border: var(--rule-ink) solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: calc(var(--ink-shift) * -1) 3px 0 var(--color-ink);
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn:hover { background: var(--color-action-hover); }
+.btn:active { transform: translate(calc(var(--ink-shift) * -1), 3px); box-shadow: none; }
+.btn-primary { background: var(--color-primary); }
+.btn-primary:hover { background: var(--color-primary-press); }
+.btn-ghost { background: var(--color-surface); color: var(--color-heading); }
+.btn-ghost:hover { background: var(--color-pink-pale); }
+
+.card {
+  background: var(--color-surface);
+  border: var(--rule-ink) solid var(--color-ink);
+  border-radius: var(--radius-card);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--color-primary-pale);
+  color: var(--color-heading);
+}
+.chip-ok { background: var(--color-ok-pale); color: var(--color-ok); }
+.chip-warn { background: var(--color-warn-pale); color: var(--color-warn); }
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.prose-site p + p { margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  nav, .no-print { display: none !important; }
 }
