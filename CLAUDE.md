@@ -167,3 +167,23 @@ The mail records are not touched.
 Until then the site runs on its temporary Netlify address.
 
 The domain expires **28 October 2026**. Renewal is her call, it costs money.
+
+## Content and forms, as of 12 October 2026
+
+- **All copy lives in `content/site.ts`.** Each string carries a source tag
+  in a comment: `[ישן]` copied from the old site, `[חדש]` written from her
+  business files, `[לאישור]` waiting for her approval. Wording fixes go there,
+  not in page files. A readable Hebrew copy of the same content is kept for
+  her in OneDrive under `1_עסק-דפי-והכלבהבים\שיווק-ואתר-2026\02_תוכן-האתר-החדש.md`.
+- Brand tokens come from the shared brand kit
+  (`cloud assistent\02_פרויקטים\עסק-כלבנות\ערכת-מיתוג\brand.css`), mirrored
+  in `app/globals.css`. Do not invent colours; change the kit first.
+- The contact form uses **Netlify Forms**. `public/__forms.html` is the static
+  stub Netlify needs to detect the form at build time; keep its field names in
+  sync with `app/contact/page.tsx`. Submissions land in the Netlify dashboard;
+  email notifications are a Netlify setting she turns on herself.
+- Photos in `public/images` are resized copies of her December 2025 photo
+  shoot (watermark Sahar B Photography). Usage rights on the site are her
+  call; do not add photos from other folders without asking.
+- Not yet done, all hers: repository still public (do not push until it is
+  private), Netlify not connected, domain renewal due 28 October 2026.
